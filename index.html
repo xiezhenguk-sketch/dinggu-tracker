@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="顶固追踪">
+<title>顶固集创 · 追踪</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #070b10;
+    --card: #0d1520;
+    --border: #162030;
+    --accent: #00c8ff;
+    --gold: #e8b84b;
+    --orange: #ff6b35;
+    --green: #00e096;
+    --text: #dde6f0;
+    --muted: #4a607a;
+    --dim: #1a2a3a;
+  }
+
+- { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+body {
+background: var(–bg);
+color: var(–text);
+font-family: ‘Noto Serif SC’, serif;
+min-height: 100vh;
+min-height: -webkit-fill-available;
+padding-bottom: env(safe-area-inset-bottom);
+overflow-x: hidden;
+}
+
+/* Subtle grid background */
+body::before {
+content: ‘’;
+position: fixed;
+inset: 0;
+background-image:
+linear-gradient(rgba(0,200,255,0.03) 1px, transparent 1px),
+linear-gradient(90deg, rgba(0,200,255,0.03) 1px, transparent 1px);
+background-size: 40px 40px;
+pointer-events: none;
+z-index: 0;
+}
+
+.wrap {
+max-width: 440px;
+margin: 0 auto;
+padding: 0 16px 48px;
+position: relative;
+z-index: 1;
+}
+
+/* ── HEADER ── */
+.header {
+padding: 36px 0 24px;
+position: relative;
+}
+
+.eyebrow {
+font-family: ‘JetBrains Mono’, monospace;
+font-size: 10px;
+letter-spacing: 0.2em;
+color: var(–accent);
+text-transform: uppercase;
+margin-bottom: 8px;
+display: flex;
+align-items: center;
+gap: 8px;
+}
+
+.eyebrow::before {
+content: ‘’;
+width: 20px;
+height: 1px;
+background: var(–accent);
+}
+
+h1 {
+font-size: 28px;
+font-weight: 700;
+letter-spacing: 0.03em;
+line-height: 1.15;
+margin-bottom: 6px;
+}
+
+.stock-badge {
+display: inline-flex;
+align-items: center;
+gap: 6px;
+background: var(–dim);
+border: 1px solid var(–border);
+border-radius: 4px;
+padding: 3px 10px;
+font-family: ‘JetBrains Mono’, monospace;
+font-size: 11px;
+color: var(–muted);
+margin-bottom: 16px;
+}
+
+.stock-badge span {
+color: var(–accent);
+}
+
+.tagline {
+font-size: 12px;
+color: var(–muted);
+line-height: 1.7;
+padding: 10px 14px;
+border-left: 2px solid var(–orange);
+background: rgba(255,107,53,0.04);
+border-radius: 0 6px 6px 0;
+}
+
+.tagline strong {
+color: var(–orange);
+font-weight: 600;
+}
+
+/* ── SECTION ── */
+.section {
+margin-bottom: 28px;
+}
+
+.section-head {
+display: flex;
+align-items: center;
+gap: 10px;
+margin-bottom: 10px;
+}
+
+.section-icon {
+width: 28px;
+height: 28px;
+border-radius: 6px;
+display: flex;
+align-items: center;
+justify-content: center;
+font-size: 14px;
+flex-shrink: 0;
+}
+
+.icon-ipo { background: rgba(255,107,53,0.12); border: 1px solid rgba(255,107,53,0.25); }
+.icon-stock { background: rgba(0,200,255,0.1); border: 1px solid rgba(0,200,255,0.2); }
+.icon-space { background: rgba(232,184,75,0.1); border: 1px solid rgba(232,184,75,0.2); }
+.icon-tools { background: rgba(0,224,150,0.08); border: 1px solid rgba(0,224,150,0.18); }
+
+.section-title {
+font-size: 13px;
+font-weight: 600;
+letter-spacing: 0.05em;
+}
+
+.section-sub {
+font-family: ‘JetBrains Mono’, monospace;
+font-size: 10px;
+color: var(–muted);
+margin-left: auto;
+}
+
+/* ── LINK CARDS ── */
+.links {
+display: flex;
+flex-direction: column;
+gap: 8px;
+}
+
+.link-card {
+display: flex;
+align-items: center;
+gap: 12px;
+background: var(–card);
+border: 1px solid var(–border);
+border-radius: 10px;
+padding: 13px 14px;
+text-decoration: none;
+color: var(–text);
+transition: border-color 0.15s, background 0.15s;
+position: relative;
+overflow: hidden;
+}
+
+.link-card::after {
+content: ‘↗️’;
+position: absolute;
+right: 14px;
+top: 50%;
+transform: translateY(-50%);
+font-size: 14px;
+color: var(–muted);
+transition: color 0.15s, right 0.15s;
+}
+
+.link-card:active {
+background: #111e2e;
+border-color: var(–accent);
+}
+
+.link-card:active::after {
+color: var(–accent);
+right: 12px;
+}
+
+.link-dot {
+width: 8px;
+height: 8px;
+border-radius: 50%;
+flex-shrink: 0;
+}
+
+.dot-orange { background: var(–orange); box-shadow: 0 0 6px var(–orange); }
+.dot-blue { background: var(–accent); box-shadow: 0 0 6px var(–accent); }
+.dot-gold { background: var(–gold); box-shadow: 0 0 6px var(–gold); }
+.dot-green { background: var(–green); box-shadow: 0 0 6px var(–green); }
+
+.link-info {
+flex: 1;
+min-width: 0;
+padding-right: 20px;
+}
+
+.link-name {
+font-size: 13px;
+font-weight: 600;
+margin-bottom: 2px;
+white-space: nowrap;
+overflow: hidden;
+text-overflow: ellipsis;
+}
+
+.link-desc {
+font-size: 11px;
+color: var(–muted);
+line-height: 1.4;
+}
+
+/* ── DIVIDER ── */
+.divider {
+height: 1px;
+background: linear-gradient(90deg, transparent, var(–border) 30%, var(–border) 70%, transparent);
+margin: 4px 0 28px;
+}
+
+/* ── FOOTER ── */
+.footer {
+text-align: center;
+padding-top: 8px;
+}
+
+.footer-text {
+font-family: ‘JetBrains Mono’, monospace;
+font-size: 10px;
+color: var(–muted);
+letter-spacing: 0.08em;
+}
+
+.pulse {
+display: inline-block;
+width: 5px;
+height: 5px;
+border-radius: 50%;
+background: var(–green);
+vertical-align: middle;
+margin-right: 5px;
+animation: blink 2.5s ease-in-out infinite;
+}
+
+@keyframes blink {
+0%, 100% { opacity: 1; }
+50% { opacity: 0.2; }
+}
+
+/* Staggered fade-in */
+.section { animation: fadeUp 0.5s ease both; }
+.section:nth-child(1) { animation-delay: 0.05s; }
+.section:nth-child(2) { animation-delay: 0.12s; }
+.section:nth-child(3) { animation-delay: 0.19s; }
+.section:nth-child(4) { animation-delay: 0.26s; }
+
+@keyframes fadeUp {
+from { opacity: 0; transform: translateY(14px); }
+to { opacity: 1; transform: translateY(0); }
+}
+</style>
+
+</head>
+<body>
+<div class="wrap">
+
+  <div class="header">
+    <div class="eyebrow">资本追踪 · Capital Watch</div>
+    <h1>顶固集创</h1>
+    <div class="stock-badge">
+      <span>300749</span> · 深交所创业板
+    </div>
+    <div class="tagline">
+      重点关注：<strong>思丹德并购 · IPO上市进展</strong><br>
+      大家居 + 航天军工双主业布局
+    </div>
+  </div>
+
+  <!-- 思丹德 IPO -->
+
+  <div class="section">
+    <div class="section-head">
+      <div class="section-icon icon-ipo">🚀</div>
+      <div class="section-title" style="color:var(--orange)">思丹德 · IPO追踪</div>
+      <div class="section-sub">重点关注</div>
+    </div>
+    <div class="links">
+      <a class="link-card" href="https://www.eastmoney.com/search/#?keyword=思丹德" target="_blank">
+        <span class="link-dot dot-orange"></span>
+        <div class="link-info">
+          <div class="link-name">东方财富 · 思丹德搜索</div>
+          <div class="link-desc">最新新闻、公告、IPO动态</div>
+        </div>
+      </a>
+      <a class="link-card" href="https://xueqiu.com/search?q=思丹德" target="_blank">
+        <span class="link-dot dot-orange"></span>
+        <div class="link-info">
+          <div class="link-name">雪球 · 思丹德讨论</div>
+          <div class="link-desc">投资者讨论、分析观点</div>
+        </div>
+      </a>
+      <a class="link-card" href="https://www.sse.com.cn/disclosure/listedinfo/announcement/?search=思丹德" target="_blank">
+        <span class="link-dot dot-orange"></span>
+        <div class="link-info">
+          <div class="link-name">交易所 · 思丹德公告</div>
+          <div class="link-desc">官方IPO申报及审核进度</div>
+        </div>
+      </a>
+    </div>
+  </div>
+
+  <!-- 顶固集创 股价/公告 -->
+
+  <div class="section">
+    <div class="section-head">
+      <div class="section-icon icon-stock">📈</div>
+      <div class="section-title" style="color:var(--accent)">顶固集创 · 股价公告</div>
+      <div class="section-sub">300749.SZ</div>
+    </div>
+    <div class="links">
+      <a class="link-card" href="https://quote.eastmoney.com/sz300749.html" target="_blank">
+        <span class="link-dot dot-blue"></span>
+        <div class="link-info">
+          <div class="link-name">东方财富 · 实时行情</div>
+          <div class="link-desc">股价、K线、资金流向</div>
+        </div>
+      </a>
+      <a class="link-card" href="https://www.szse.cn/disclosure/listed/notice/index.html?code=300749" target="_blank">
+        <span class="link-dot dot-blue"></span>
+        <div class="link-info">
+          <div class="link-name">深交所 · 官方公告</div>
+          <div class="link-desc">最权威的上市公司公告原文</div>
+        </div>
+      </a>
+      <a class="link-card" href="https://xueqiu.com/S/SZ300749" target="_blank">
+        <span class="link-dot dot-blue"></span>
+        <div class="link-info">
+          <div class="link-name">雪球 · 顶固集创主页</div>
+          <div class="link-desc">财务数据、股东、研报</div>
+        </div>
+      </a>
+      <a class="link-card" href="https://guba.eastmoney.com/list,sz300749.html" target="_blank">
+        <span class="link-dot dot-blue"></span>
+        <div class="link-info">
+          <div class="link-name">东财股吧 · 300749</div>
+          <div class="link-desc">散户消息、传闻最快来源</div>
+        </div>
+      </a>
+    </div>
+  </div>
+
+  <!-- 航天业务 -->
+
+  <div class="section">
+    <div class="section-head">
+      <div class="section-icon icon-space">🛸</div>
+      <div class="section-title" style="color:var(--gold)">航天业务 · 动态</div>
+      <div class="section-sub">思丹德 · 航聚科技</div>
+    </div>
+    <div class="links">
+      <a class="link-card" href="https://www.eastmoney.com/search/#?keyword=顶固集创+航天" target="_blank">
+        <span class="link-dot dot-gold"></span>
+        <div class="link-info">
+          <div class="link-name">顶固 × 航天 · 新闻</div>
+          <div class="link-desc">并购进展、业务整合动态</div>
+        </div>
+      </a>
+      <a class="link-card" href="https://www.eastmoney.com/search/#?keyword=航聚科技" target="_blank">
+        <span class="link-dot dot-gold"></span>
+        <div class="link-info">
+          <div class="link-name">航聚科技 · 动态</div>
+          <div class="link-desc">火箭热防护材料，参股公司</div>
+        </div>
+      </a>
+      <a class="link-card" href="https://www.eastmoney.com/search/#?keyword=商业航天+政策+2025" target="_blank">
+        <span class="link-dot dot-gold"></span>
+        <div class="link-info">
+          <div class="link-name">商业航天 · 行业政策</div>
+          <div class="link-desc">国家政策、行业趋势跟踪</div>
+        </div>
+      </a>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- 工具链接 -->
+
+  <div class="section">
+    <div class="section-head">
+      <div class="section-icon icon-tools">🔍</div>
+      <div class="section-title" style="color:var(--green)">快速查询工具</div>
+    </div>
+    <div class="links">
+      <a class="link-card" href="https://www.cninfo.com.cn/new/commonUrl/pageOfSearch?url=disclosure/list/search&keyWord=顶固集创" target="_blank">
+        <span class="link-dot dot-green"></span>
+        <div class="link-info">
+          <div class="link-name">巨潮资讯 · 公告全库</div>
+          <div class="link-desc">最全的A股官方公告数据库</div>
+        </div>
+      </a>
+      <a class="link-card" href="https://finance.sina.com.cn/realstock/company/sz300749/nc.shtml" target="_blank">
+        <span class="link-dot dot-green"></span>
+        <div class="link-info">
+          <div class="link-name">新浪财经 · 顶固集创</div>
+          <div class="link-desc">新闻汇总、财务报告</div>
+        </div>
+      </a>
+    </div>
+  </div>
+
+  <div class="footer">
+    <div class="footer-text">
+      <span class="pulse"></span>
+      顶固集创追踪站 · 点击直达各平台
+    </div>
+  </div>
+
+</div>
+</body>
+</html>
